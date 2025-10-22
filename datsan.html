@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đặt sân - SportBooking</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">SportBooking</a>
+        <nav class="nav">
+          <a href="index.html">Trang chủ</a>
+          <a href="gioithieu.html">Giới thiệu</a>
+          <a href="datsan.html" class="active">Đặt sân</a>
+          <a href="lienhe.html">Liên hệ</a>
+          <a href="login.html" class="btn btn-primary btn-sm" id="loginBtn">Đăng nhập</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <div class="booking-header">
+          <h1>Đặt sân thể thao</h1>
+          <p>Chọn ngày và sân bạn muốn đặt</p>
+        </div>
+
+        <!-- Lịch chọn ngày -->
+        <div class="card date-selector">
+          <h3>📅 Chọn ngày</h3>
+          <div class="date-grid" id="dateGrid">
+            <!-- Sẽ được tạo bởi JavaScript -->
+          </div>
+        </div>
+
+        <!-- Chọn khung giờ -->
+        <div class="card time-selector">
+          <h3>🕐 Chọn khung giờ</h3>
+          <div class="time-slots" id="timeSlots">
+            <button class="time-slot" data-time="06:00-08:00">06:00 - 08:00</button>
+            <button class="time-slot" data-time="08:00-10:00">08:00 - 10:00</button>
+            <button class="time-slot" data-time="10:00-12:00">10:00 - 12:00</button>
+            <button class="time-slot" data-time="14:00-16:00">14:00 - 16:00</button>
+            <button class="time-slot" data-time="16:00-18:00">16:00 - 18:00</button>
+            <button class="time-slot" data-time="18:00-20:00">18:00 - 20:00</button>
+            <button class="time-slot" data-time="20:00-22:00">20:00 - 22:00</button>
+          </div>
+        </div>
+
+        <!-- Hiển thị 4 sân -->
+        <div class="card court-selector">
+          <h3>⚽ Chọn sân</h3>
+          <div class="courts-grid" id="courtsGrid">
+            <div class="court-item" data-court="1">
+              <div class="court-icon">🏟️</div>
+              <div class="court-name">Sân 1</div>
+              <div class="court-status">Chọn ngày & giờ</div>
+            </div>
+            <div class="court-item" data-court="2">
+              <div class="court-icon">🏟️</div>
+              <div class="court-name">Sân 2</div>
+              <div class="court-status">Chọn ngày & giờ</div>
+            </div>
+            <div class="court-item" data-court="3">
+              <div class="court-icon">🏟️</div>
+              <div class="court-name">Sân 3</div>
+              <div class="court-status">Chọn ngày & giờ</div>
+            </div>
+            <div class="court-item" data-court="4">
+              <div class="court-icon">🏟️</div>
+              <div class="court-name">Sân 4</div>
+              <div class="court-status">Chọn ngày & giờ</div>
+            </div>
+          </div>
+
+          <!-- Chú thích -->
+          <div class="court-legend">
+            <div class="legend-item">
+              <span class="legend-color available"></span>
+              <span>Còn trống</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color booked"></span>
+              <span>Đã đặt</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color selected"></span>
+              <span>Đang chọn</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thông tin đặt sân -->
+        <div class="card booking-summary" id="bookingSummary" style="display: none;">
+          <h3>📋 Thông tin đặt sân</h3>
+          <div class="summary-content">
+            <p><strong>Ngày:</strong> <span id="summaryDate">-</span></p>
+            <p><strong>Khung giờ:</strong> <span id="summaryTime">-</span></p>
+            <p><strong>Sân:</strong> <span id="summaryCourt">-</span></p>
+            <p><strong>Giá:</strong> <span id="summaryPrice">300.000đ</span></p>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Họ tên *</label>
+              <input type="text" id="customerName" placeholder="Nhập họ tên" required />
+            </div>
+            <div class="form-field">
+              <label>Số điện thoại *</label>
+              <input 
+                type="tel" 
+                id="customerPhone" 
+                placeholder="Nhập số điện thoại" 
+                pattern="0[0-9]{9}"
+                maxlength="10"
+                inputmode="numeric"
+                required 
+              />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-large" onclick="confirmBooking()">Xác nhận đặt sân</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="booking.js"></script>
+
+    <footer class="site-footer">
+      <p>© 2025 SportBooking</p>
+    </footer>
+  </body>
+</html>

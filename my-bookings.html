@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đơn đặt sân của tôi - SportBooking</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .bookings-container {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      .booking-card {
+        background: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border-left: 4px solid #3b82f6;
+      }
+      .booking-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .booking-id {
+        font-weight: 600;
+        color: #6b7280;
+      }
+      .booking-status {
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .status-pending {
+        background-color: #fef3c7;
+        color: #92400e;
+      }
+      .status-confirmed {
+        background-color: #d1fae5;
+        color: #065f46;
+      }
+      .status-cancelled {
+        background-color: #fee2e2;
+        color: #b91c1c;
+      }
+      .booking-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .detail-group h4 {
+        margin: 0 0 0.5rem 0;
+        color: #6b7280;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .detail-value {
+        font-weight: 500;
+      }
+      .no-bookings {
+        text-align: center;
+        padding: 4rem 1rem;
+        color: #6b7280;
+      }
+      .no-bookings-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">SportBooking</a>
+        <nav class="nav">
+          <a href="index.html">Trang chủ</a>
+          <a href="gioithieu.html">Giới thiệu</a>
+          <a href="datsan.html">Đặt sân</a>
+          <a href="lienhe.html">Liên hệ</a>
+          <a href="#" class="btn btn-primary btn-sm" id="userMenu">Tài khoản</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="bookings-container">
+        <h1>Đơn đặt sân của tôi</h1>
+        <p>Xem và quản lý các đơn đặt sân của bạn</p>
+        
+        <div id="bookingsList">
+          <!-- Danh sách đơn đặt sân sẽ được hiển thị ở đây -->
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2023 SportBooking. Tất cả các quyền được bảo lưu.</p>
+      </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script>
+      // Hàm định dạng ngày tháng
+      function formatDate(dateString) {
+        const options = { 
+          weekday: 'long', 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        };
+        return new Date(dateString).toLocaleDateString('vi-VN', options);
+      }
+
+      // Hàm hiển thị trạng thái đơn hàng
+      function getStatusBadge(status) {
+        const statusText = {
+          'pending': 'Chờ xác nhận',
+          'confirmed': 'Đã xác nhận',
+          'cancelled': 'Đã hủy',
+          'completed': 'Hoàn thành'
+        };
+        
+        const statusClass = {
+          'pending': 'status-pending',
+          'confirmed': 'status-confirmed',
+          'cancelled': 'status-cancelled',
+          'completed': 'status-confirmed'
+        };
+        
+        return `<span class="booking-status ${statusClass[status] || ''}">
+          ${statusText[status] || status}
+        </span>`;
+      }
+
+      // Hàm hiển thị danh sách đơn đặt sân
+      function displayBookings(bookings) {
+        const bookingsList = document.getElementById('bookingsList');
+        
+        if (!bookings || bookings.length === 0) {
+          bookingsList.innerHTML = `
+            <div class="no-bookings">
+              <div class="no-bookings-icon">📋</div>
+              <h3>Chưa có đơn đặt sân nào</h3>
+              <p>Bạn chưa có đơn đặt sân nào. Hãy đặt sân ngay hôm nay!</p>
+              <a href="datsan.html" class="btn btn-primary mt-4">Đặt sân ngay</a>
+            </div>
+          `;
+          return;
+        }
+
+        // Sắp xếp theo thời gian tạo mới nhất
+        bookings.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        
+        let html = '';
+        
+        bookings.forEach(booking => {
+          const bookingDate = new Date(booking.date);
+          const formattedDate = bookingDate.toLocaleDateString('vi-VN', { 
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+          
+          html += `
+            <div class="booking-card">
+              <div class="booking-header">
+                <div class="booking-id">Mã đơn: ${booking.id}</div>
+                ${getStatusBadge(booking.status || 'pending')}
+              </div>
+              
+              <div class="booking-details">
+                <div class="detail-group">
+                  <h4>Sân đặt</h4>
+                  <div class="detail-value">Sân ${booking.court}</div>
+                </div>
+                
+                <div class="detail-group">
+                  <h4>Ngày đá</h4>
+                  <div class="detail-value">${formattedDate}</div>
+                </div>
+                
+                <div class="detail-group">
+                  <h4>Khung giờ</h4>
+                  <div class="detail-value">${booking.time}</div>
+                </div>
+                
+                <div class="detail-group">
+                  <h4>Thanh toán</h4>
+                  <div class="detail-value">${getPaymentMethod(booking.paymentMethod)}</div>
+                </div>
+              </div>
+              
+              <div class="booking-footer">
+                <div class="detail-group">
+                  <h4>Tổng tiền</h4>
+                  <div class="detail-value" style="font-size: 1.25rem; font-weight: 700; color: #1f2937;">
+                    ${(booking.amount || 0).toLocaleString('vi-VN')} VNĐ
+                  </div>
+                </div>
+                
+                <div class="booking-actions" style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+                  ${booking.status !== 'cancelled' ? `
+                    <button class="btn btn-outline btn-sm" onclick="cancelBooking('${booking.id}')" ${booking.status === 'completed' ? 'disabled' : ''}>
+                      Hủy đơn
+                    </button>
+                  ` : ''}
+                  <button class="btn btn-primary btn-sm" onclick="viewBookingDetails('${booking.id}')">
+                    Xem chi tiết
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        
+        bookingsList.innerHTML = html;
+      }
+      
+      // Hàm lấy tên phương thức thanh toán
+      function getPaymentMethod(method) {
+        const methods = {
+          'momo': 'Ví điện tử Momo',
+          'bank': 'Chuyển khoản ngân hàng',
+          'cash': 'Thanh toán trực tiếp'
+        };
+        return methods[method] || method || 'Chưa xác định';
+      }
+      
+      // Hàm hủy đơn đặt sân
+      function cancelBooking(bookingId) {
+        if (!confirm('Bạn có chắc chắn muốn hủy đơn đặt sân này?')) {
+          return;
+        }
+        
+        // Trong thực tế, gọi API để hủy đơn
+        const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+        const updatedBookings = bookings.map(booking => {
+          if (booking.id === bookingId) {
+            return { ...booking, status: 'cancelled' };
+          }
+          return booking;
+        });
+        
+        localStorage.setItem('bookings', JSON.stringify(updatedBookings));
+        loadUserBookings();
+        
+        showToast('Đã hủy đơn đặt sân', 'Đơn đặt sân của bạn đã được hủy thành công.', 'success');
+      }
+      
+      // Hàm xem chi tiết đơn đặt sân
+      function viewBookingDetails(bookingId) {
+        // Trong thực tế, chuyển đến trang chi tiết đơn đặt sân
+        alert('Chức năng xem chi tiết đang được phát triển. Mã đơn: ' + bookingId);
+      }
+      
+      // Hàm tải danh sách đơn đặt sân của người dùng
+      function loadUserBookings() {
+        const currentUser = getCurrentUser();
+        if (!currentUser) {
+          window.location.href = 'login.html?returnUrl=my-bookings.html';
+          return;
+        }
+        
+        // Trong thực tế, gọi API để lấy danh sách đơn đặt sân
+        const allBookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+        const userBookings = allBookings.filter(booking => booking.userId === currentUser.id);
+        
+        displayBookings(userBookings);
+      }
+      
+      // Khởi tạo trang
+      document.addEventListener('DOMContentLoaded', function() {
+        // Kiểm tra đăng nhập
+        checkLoginStatus();
+        
+        // Tải danh sách đơn đặt sân
+        loadUserBookings();
+        
+        // Cập nhật giao diện người dùng
+        updateUIForLoggedInUser();
+      });
+      
+      // Hàm cập nhật giao diện người dùng đã đăng nhập
+      function updateUIForLoggedInUser() {
+        const currentUser = getCurrentUser();
+        const userMenu = document.getElementById('userMenu');
+        
+        if (currentUser) {
+          userMenu.textContent = currentUser.name || 'Tài khoản';
+          userMenu.href = 'profile.html';
+          
+          // Thêm menu dropdown
+          userMenu.insertAdjacentHTML('afterend', `
+            <div class="user-dropdown">
+              <a href="profile.html">Tài khoản của tôi</a>
+              <a href="my-bookings.html">Đơn đặt sân</a>
+              <a href="#" onclick="logout()">Đăng xuất</a>
+            </div>
+          `);
+        } else {
+          userMenu.textContent = 'Đăng nhập';
+          userMenu.href = 'login.html';
+        }
+      }
+      
+      // Hàm hiển thị thông báo
+      function showToast(title, message, type = 'info') {
+        const oldToast = document.querySelector('.toast-notification');
+        if (oldToast) {
+          oldToast.remove();
+        }
+      
+        const icons = {
+          error: '❌',
+          success: '✅',
+          warning: '⚠️',
+          info: 'ℹ️',
+        };
+        const toast = document.createElement('div');
+        toast.className = `toast-notification ${type}`;
+        toast.innerHTML = `
+          <div class="toast-icon">${icons[type] || icons.info}</div>
+          <div class="toast-content">
+            <div class="toast-title">${title}</div>
+            <div class="toast-message">${message}</div>
+          </div>
+          <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+        `;
+      
+        document.body.appendChild(toast);
+      
+        // Tự động ẩn sau 5 giây
+        setTimeout(() => {
+          if (toast.parentElement) {
+            toast.style.animation = 'slideOutRight 0.3s ease-out';
+            setTimeout(() => toast.remove(), 300);
+          }
+        }, 5000);
+      }
+    </script>
+  </body>
+</html>

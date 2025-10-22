@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đặt sân thành công - SportBooking</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .confirmation-container {
+        max-width: 600px;
+        margin: 4rem auto;
+        text-align: center;
+        padding: 0 1rem;
+      }
+      .confirmation-icon {
+        font-size: 4rem;
+        color: #10b981;
+        margin-bottom: 1.5rem;
+      }
+      .confirmation-actions {
+        margin-top: 2.5rem;
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .confirmation-card {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-top: 2rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        text-align: left;
+      }
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .detail-row:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+      .detail-label {
+        color: #6b7280;
+      }
+      .detail-value {
+        font-weight: 500;
+      }
+      .booking-id {
+        background: #f3f4f6;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        display: inline-block;
+        margin-bottom: 1.5rem;
+        font-family: monospace;
+        font-size: 0.875rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">SportBooking</a>
+        <nav class="nav">
+          <a href="index.html">Trang chủ</a>
+          <a href="gioithieu.html">Giới thiệu</a>
+          <a href="datsan.html" class="active">Đặt sân</a>
+          <a href="lienhe.html">Liên hệ</a>
+          <a href="#" class="btn btn-primary btn-sm" id="userMenu">Tài khoản</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="confirmation-container">
+        <div class="confirmation-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        <h1>Đặt sân thành công!</h1>
+        <p class="lead">Cảm ơn bạn đã sử dụng dịch vụ của chúng tôi</p>
+        
+        <div class="booking-id" id="bookingId">#BK123456</div>
+        
+        <div class="confirmation-card">
+          <h3>Thông tin đặt sân</h3>
+          <div class="booking-details">
+            <div class="detail-row">
+              <span class="detail-label">Sân:</span>
+              <span class="detail-value" id="bookingCourt">Sân 1</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Ngày:</span>
+              <span class="detail-value" id="bookingDate">Thứ 2, 20/10/2023</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Khung giờ:</span>
+              <span class="detail-value" id="bookingTime">18:00 - 20:00</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Phương thức thanh toán:</span>
+              <span class="detail-value" id="paymentMethod">Ví điện tử Momo</span>
+            </div>
+            <div class="detail-row" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+              <span class="detail-label" style="font-weight: 600;">Tổng cộng:</span>
+              <span class="detail-value" style="font-weight: 700; color: #10b981;" id="bookingAmount">200,000 VNĐ</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="confirmation-actions">
+          <a href="index.html" class="btn btn-outline">Về trang chủ</a>
+          <a href="my-bookings.html" class="btn btn-primary">Xem đơn đặt sân</a>
+        </div>
+        
+        <div class="mt-8 text-sm text-gray-500">
+          <p>Một email xác nhận đã được gửi đến địa chỉ email của bạn.</p>
+          <p>Nếu có bất kỳ thắc mắc nào, vui lòng liên hệ bộ phận hỗ trợ của chúng tôi.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2023 SportBooking. Tất cả các quyền được bảo lưu.</p>
+      </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script>
+      // Lấy thông tin đơn đặt sân từ URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const bookingId = urlParams.get('bookingId');
+      
+      // Nếu không có bookingId, chuyển về trang chủ
+      if (!bookingId) {
+        window.location.href = 'index.html';
+      }
+      
+      // Lấy thông tin đơn đặt sân từ localStorage
+      function loadBookingDetails() {
+        const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+        const booking = bookings.find(b => b.id === bookingId);
+        
+        if (!booking) {
+          window.location.href = 'index.html';
+          return;
+        }
+        
+        // Hiển thị thông tin đơn đặt sân
+        document.getElementById('bookingId').textContent = `#${booking.id}`;
+        document.getElementById('bookingCourt').textContent = `Sân ${booking.court}`;
+        
+        // Định dạng ngày tháng
+        const date = new Date(booking.date);
+        const options = { weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric' };
+        document.getElementById('bookingDate').textContent = date.toLocaleDateString('vi-VN', options);
+        
+        document.getElementById('bookingTime').textContent = booking.time;
+        document.getElementById('bookingAmount').textContent = booking.amount.toLocaleString('vi-VN') + ' VNĐ';
+        
+        // Hiển thị phương thức thanh toán
+        let paymentMethod = '';
+        switch(booking.paymentMethod) {
+          case 'momo':
+            paymentMethod = 'Ví điện tử Momo';
+            break;
+          case 'bank':
+            paymentMethod = 'Chuyển khoản ngân hàng';
+            break;
+          case 'cash':
+            paymentMethod = 'Thanh toán trực tiếp';
+            break;
+          default:
+            paymentMethod = booking.paymentMethod;
+        }
+        document.getElementById('paymentMethod').textContent = paymentMethod;
+      }
+      
+      // Cập nhật giao diện người dùng khi đã đăng nhập
+      function updateUIForLoggedInUser() {
+        const currentUser = getCurrentUser();
+        const userMenu = document.getElementById('userMenu');
+        
+        if (currentUser) {
+          userMenu.textContent = currentUser.name;
+          userMenu.href = 'profile.html';
+          
+          // Thêm menu dropdown
+          userMenu.insertAdjacentHTML('afterend', `
+            <div class="user-dropdown">
+              <a href="profile.html">Tài khoản của tôi</a>
+              <a href="my-bookings.html">Đơn đặt sân</a>
+              <a href="#" onclick="logout()">Đăng xuất</a>
+            </div>
+          `);
+        } else {
+          userMenu.textContent = 'Đăng nhập';
+          userMenu.href = 'login.html';
+        }
+      }
+      
+      // Khởi tạo trang
+      document.addEventListener('DOMContentLoaded', function() {
+        // Kiểm tra đăng nhập
+        checkLoginStatus();
+        
+        // Cập nhật giao diện người dùng
+        updateUIForLoggedInUser();
+        
+        // Tải thông tin đơn đặt sân
+        loadBookingDetails();
+      });
+    </script>
+  </body>
+</html>

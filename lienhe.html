@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liên hệ - SportBooking</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">SportBooking</a>
+        <nav class="nav">
+          <a href="index.html">Trang chủ</a>
+          <a href="gioithieu.html">Giới thiệu</a>
+          <a href="datsan.html">Đặt sân</a>
+          <a href="lienhe.html" class="active">Liên hệ</a>
+          <a href="login.html" class="btn btn-primary btn-sm" id="loginBtn">Đăng nhập</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <h1>Liên hệ với chúng tôi</h1>
+        <p>Hãy gửi tin nhắn, chúng tôi sẽ phản hồi sớm nhất.</p>
+        <form class="card" onsubmit="return false;">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Họ tên</label>
+              <input type="text" required />
+            </div>
+            <div class="form-field">
+              <label>Email</label>
+              <input type="email" required />
+            </div>
+            <div class="form-field" style="grid-column: span 2">
+              <label>Nội dung</label>
+              <textarea rows="4" required></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Gửi liên hệ</button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2025 SportBooking</p>
+    </footer>
+    
+    <script src="auth.js"></script>
+  </body>
+</html>
